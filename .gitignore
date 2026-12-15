@@ -1,0 +1,6 @@
+Temp/
+.venv/
+__pycache__/
+ujing_config.json
+data/
+*.env

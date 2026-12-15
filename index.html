@@ -3,76 +3,36 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>U净 · 洗衣机</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
 <style>
 *{box-sizing:border-box;letter-spacing:0}body{margin:0;background:#fafafa;color:#202623;font-family:system-ui,"Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.rooms>div{border-bottom:1px solid #ecefed}.meter{height:4px;background:#e5e8e6;margin-top:12px;overflow:hidden}.meter span{display:block;height:100%;background:#25815b}.error{color:#b34336}header svg{width:19px;height:19px}#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}@media(max-width:1000px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){#grid{grid-template-columns:1fr;gap:28px}.top{align-items:flex-start!important}}
+#modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#182a255e;overflow:auto}#modal[hidden]{display:none}#login{width:min(100%,390px);background:white;border-radius:16px;padding:26px;box-shadow:0 16px 70px #081b2022}#login input{font-size:16px}
 </style>
 </head>
 <body>
 <main class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
 <header class="top flex items-center justify-between gap-4 border-b border-gray-200 pb-6">
-<div><div class="flex items-center gap-3"><i data-lucide="washing-machine"></i><h1 class="text-2xl font-semibold">U净 · 洗衣机</h1></div><p id="time" class="text-xs text-gray-500 mt-3" aria-live="polite">正在获取状态…</p></div>
-<button id="refresh" class="flex shrink-0 items-center gap-2 border border-gray-300 bg-white hover:bg-gray-50 rounded px-3 py-2 text-sm" title="刷新状态"><i data-lucide="refresh-cw"></i>刷新</button>
+<div><div class="flex items-center gap-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M6 5h2m2 0h2M7 13q2-2 5 0t5 0"/></svg><h1 class="text-2xl font-semibold">U净 · 洗衣机</h1></div><p id="time" class="text-xs text-gray-500 mt-3" aria-live="polite">登录后查看洗衣机状态</p></div>
+<div id="actions" hidden><button id="logout" class="mr-3 text-sm">退出</button><button id="refresh" class="inline-flex shrink-0 items-center gap-2 border border-gray-300 bg-white hover:bg-gray-50 rounded px-3 py-2 text-sm" title="刷新状态">刷新</button></div>
 </header>
-<div class="flex flex-wrap justify-between items-center gap-3 py-6"><div id="total" class="text-sm text-gray-600">3 / 4 / 5 / 6 舍</div><div class="flex gap-4 text-xs text-gray-500"><span><span class="inline-block w-2 h-2 bg-emerald-700 mr-1.5"></span>空闲</span><span><span class="inline-block w-2 h-2 bg-gray-300 mr-1.5"></span>非空闲</span></div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
+<form id="login" class="max-w-sm mx-auto py-8" autocomplete="off">
+<h2 id="title" class="text-xl font-semibold mb-5">短信登录 U净</h2>
 <p id="error" role="alert" class="error text-sm mb-5" hidden></p>
-<div id="grid" aria-live="polite">
- <section class="min-w-0" aria-label="加载中"><div class="flex items-baseline justify-between border-b border-gray-300 pb-4"><span class="block h-7 w-14 bg-gray-200 animate-pulse"></span><span class="block h-4 w-24 bg-gray-200 animate-pulse"></span></div><div class="rooms"><div class="py-4"><span class="block h-4 w-3/4 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div><div class="py-4"><span class="block h-4 w-2/3 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div></div></section>
- <section class="min-w-0" aria-label="加载中"><div class="flex items-baseline justify-between border-b border-gray-300 pb-4"><span class="block h-7 w-14 bg-gray-200 animate-pulse"></span><span class="block h-4 w-24 bg-gray-200 animate-pulse"></span></div><div class="rooms"><div class="py-4"><span class="block h-4 w-3/4 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div><div class="py-4"><span class="block h-4 w-2/3 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div></div></section>
- <section class="min-w-0" aria-label="加载中"><div class="flex items-baseline justify-between border-b border-gray-300 pb-4"><span class="block h-7 w-14 bg-gray-200 animate-pulse"></span><span class="block h-4 w-24 bg-gray-200 animate-pulse"></span></div><div class="rooms"><div class="py-4"><span class="block h-4 w-3/4 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div><div class="py-4"><span class="block h-4 w-2/3 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div></div></section>
- <section class="min-w-0" aria-label="加载中"><div class="flex items-baseline justify-between border-b border-gray-300 pb-4"><span class="block h-7 w-14 bg-gray-200 animate-pulse"></span><span class="block h-4 w-24 bg-gray-200 animate-pulse"></span></div><div class="rooms"><div class="py-4"><span class="block h-4 w-3/4 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div><div class="py-4"><span class="block h-4 w-2/3 bg-gray-200 animate-pulse"></span><span class="block h-1 w-full mt-4 bg-gray-200 animate-pulse"></span></div></div></section>
+<label for="phone" class="block text-sm mb-2">手机号</label>
+<div class="flex gap-2"><input id="phone" type="tel" autocomplete="tel-national" inputmode="tel" required class="border border-gray-300 rounded bg-white p-3 min-w-0 flex-1"><button type="button" id="send" class="border border-emerald-700 text-emerald-800 px-3 rounded text-sm">获取验证码</button></div>
+<label for="code" class="block text-sm mt-5 mb-2">短信验证码</label>
+<input id="code" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="8" required class="border border-gray-300 rounded bg-white p-3 w-full">
+<button id="submit" class="mt-5 w-full rounded bg-emerald-700 text-white py-3">登录并查询</button>
+<p id="hint" role="status" class="mt-4 text-sm text-gray-600">手机号和验证码直接发给 U净。关闭或重新加载页面后需重新登录。</p>
+</form>
+</div>
+<p id="queryError" role="alert" class="error text-sm mt-4" hidden></p>
+<div id="results" hidden>
+<div class="flex flex-wrap justify-between items-center gap-3 py-6"><div id="total" class="text-sm text-gray-600">3 / 4 / 5 / 6 舍</div><div class="flex gap-4 text-xs text-gray-500"><span><span class="inline-block w-2 h-2 bg-emerald-700 mr-1.5"></span>空闲</span><span><span class="inline-block w-2 h-2 bg-gray-300 mr-1.5"></span>非空闲</span></div></div>
+<div id="grid" aria-live="polite"></div>
 </div>
 </main>
-<script>
-const grid=document.querySelector('#grid'),button=document.querySelector('#refresh'),error=document.querySelector('#error');
-let loading=false;
-function element(tag,classes,text){const node=document.createElement(tag);node.className=classes;if(text!==undefined)node.textContent=text;return node}
-const CACHE_KEY='ujing-status-cache';
-function loadCache(){try{const data=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');return data&&Array.isArray(data.dorms)&&(Date.now()-(data._cachedAt||0)<60000)?data:null}catch{return null}}
-function saveCache(data){try{localStorage.setItem(CACHE_KEY,JSON.stringify({...data,_cachedAt:Date.now()}))}catch{}}
-function render(data){
- grid.replaceChildren();
- let idle=0,total=0;
- for(const dorm of data.dorms){
-  idle+=dorm.idle;total+=dorm.total;
-  const section=element('section','min-w-0'),heading=element('div','flex items-baseline justify-between border-b border-gray-300 pb-4');
-  heading.append(element('h2','text-xl font-semibold',dorm.dorm+'舍'),element('span','text-sm text-emerald-800',`空闲 ${dorm.idle} / ${dorm.total}`));section.append(heading);
-  const rooms=element('div','rooms');
-  for(const room of dorm.rooms){
-   const row=element('div','py-4'),line=element('div','flex items-center justify-between gap-3');
-   line.append(element('span','text-sm font-medium break-words',room.name),element('span',`text-sm shrink-0 ${room.idle?'text-emerald-800':'text-gray-400'}`,`${room.idle} / ${room.total}`));
-   const meter=element('div','meter'),fill=element('span','');fill.style.width=(room.total?room.idle/room.total*100:0)+'%';meter.append(fill);row.append(line,meter);
-   for(const machine of room.machines||[]){
-    const detail=element('div','mt-2 flex items-center justify-between gap-3 text-xs text-gray-500');
-    const wait=Number(machine.wait_minutes);
-    const label=machine.idle?'':wait>0?`最短等待 ${wait} 分钟`:'剩余时间未知';
-    detail.append(element('span','truncate',label),element('span','shrink-0',`空闲 ${machine.idle} / ${machine.total}`));row.append(detail);
-   }
-   rooms.append(row);
-  }
-  if(!dorm.rooms.length)rooms.append(element('p','py-5 text-sm text-gray-400','暂无设备'));
-  section.append(rooms);grid.append(section);
- }
- document.querySelector('#total').textContent=`空闲 ${idle} 台 · 非空闲 ${total-idle} 台 · 共 ${total} 台`;
- document.querySelector('#time').textContent='更新于 '+new Date(data.updated).toLocaleTimeString('zh-CN',{hour12:false});
-}
-async function refresh(force=false){
- if(loading)return;loading=true;button.disabled=true;error.hidden=true;
- try{const response=await fetch('/api/status',{signal:AbortSignal.timeout(25000),cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();saveCache(data);render(data)}
- catch{error.textContent='刷新失败，保留上次结果。请稍后重试。';error.hidden=false; if(!grid.children.length)document.querySelector('#time').textContent='尚未获取状态' }
- finally{loading=false;button.disabled=false}
-}
-function refreshAtNextMinute(){
- const delay=60000-new Date().getSeconds()*1000-new Date().getMilliseconds();
- setTimeout(()=>{refresh();refreshAtNextMinute()},delay);
-}
-if(window.lucide)lucide.createIcons();
-button.addEventListener('click',()=>refresh(true));
-const cached=loadCache();
-if(cached)render(cached);else refresh();
-refreshAtNextMinute();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!loadCache())refresh()});
-</script>
 </body>
 </html>
