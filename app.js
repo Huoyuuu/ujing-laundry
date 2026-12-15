@@ -37,7 +37,7 @@ function clearForm(){otp?.abort();clearTimeout(clearInputs);form.reset();phone.v
 function logout(reason=''){
  epoch++;token='';clearTimeout(expiry);clearForm();loading=false;button.disabled=false;
  $('results').hidden=$('actions').hidden=true;$('modal').hidden=false;grid.replaceChildren();
- $('queryError').hidden=true;$('hint').textContent='手机号和验证码直接发给 U净。关闭或重新加载页面后需重新登录。';$('time').textContent='登录后查看洗衣机状态';warn(reason);
+ $('queryError').hidden=true;$('hint').textContent='手机号和验证码直接发给 U净。';$('time').textContent='登录后查看洗衣机状态';warn(reason);
 }
 function expire(){logout('登录已过期，请重新获取验证码。')}
 async function api(path,params,auth=''){
